@@ -1,0 +1,5 @@
+matplotlib>=3.6
+numpy>=1.23
+Pillow>=9.1
+wandb>=0.15
+PyYAML>=6

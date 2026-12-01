@@ -16,12 +16,6 @@ gh skill install krishi-saripalli/wandb-panel-summary wandb-panel-summary
 
 For a manual install, copy the entire [`skills/wandb-panel-summary`](skills/wandb-panel-summary) folder into your agent's skills directory. Include its scripts and references.
 
-The helper needs Python 3.9 or later. Ask your agent to install `scripts/requirements.txt` from the installed skill into a suitable Python environment, or run:
-
-```bash
-python -m pip install -r /path/to/wandb-panel-summary/scripts/requirements.txt
-```
-
 ### Debug a local run
 
 Use the slash command:

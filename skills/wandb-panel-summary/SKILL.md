@@ -19,9 +19,16 @@ For agents with another invocation syntax, use the skill name or load this file 
 
 ## Set up
 
-Set `SKILL_DIR` to the directory containing this skill. Run `python "$SKILL_DIR/scripts/wandb_panel_summary.py" --help` to see the options.
+Set `SKILL_DIR` to the directory containing this skill. Before running the helper, check for Python 3.9 or later and the packages in `scripts/requirements.txt`. Handle this setup as part of using the skill.
 
-Use Python 3.9 or later with the packages in `scripts/requirements.txt`. Use the project's Python environment when it has the required packages, or install them in a separate environment. Local rendering needs Matplotlib, NumPy, and Pillow. Reading YAML also needs PyYAML, and downloading data from W&B needs `wandb`.
+Use the project's Python environment when it has the required version and packages. Otherwise, create a separate virtual environment with a compatible interpreter and install the requirements there. If a compatible Python is missing, provision it using the environment's existing Python management tooling. Use the chosen environment's interpreter for all commands below, shown as `python`:
+
+```bash
+python -m pip install -r "$SKILL_DIR/scripts/requirements.txt"
+python "$SKILL_DIR/scripts/wandb_panel_summary.py" --help
+```
+
+Skip installation when the required packages are already available. Local rendering needs Matplotlib, NumPy, and Pillow. Reading YAML also needs PyYAML, and downloading data from W&B needs `wandb`.
 
 ## Review a run
 

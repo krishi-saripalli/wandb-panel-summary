@@ -2,7 +2,7 @@
 
 Let your agents quickly render visualizations from your local W&B run data for debugging.
 
-This skill turns logged charts, images, and tables into image grids that an agent can inspect. It also saves individual panels for a closer look. It works with local exports and online Weights & Biases runs.
+This skill turns logged charts, images, and tables into image grids that an agent can inspect. It also saves individual panels for a closer look. An agent can quickly ingest experiment data without reading serialized data files and with greater token efficiency.
 
 ## How To Use It
 
@@ -58,4 +58,3 @@ Use `--help` for all options. See the [rendering guide](skills/wandb-panel-summa
 - [`SKILL.md`](skills/wandb-panel-summary/SKILL.md): instructions for selecting run data, rendering panels, and reviewing the images.
 - [`scripts/`](skills/wandb-panel-summary/scripts): the Python helper, data loading and rendering code, dependencies, and local tests.
 - [`references/rendering.md`](skills/wandb-panel-summary/references/rendering.md): supported data types, advanced options, and output details.
-

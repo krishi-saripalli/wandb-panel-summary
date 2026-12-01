@@ -105,7 +105,7 @@ Read the manifest after viewing the images, and include any relevant limits when
 
 ## Sharing and tests
 
-Copy the whole skill directory into `~/.codex/skills/wandb-panel-summary` or a project's `.agents/skills/wandb-panel-summary`. The skill contains no run data, credentials, or paths tied to a particular project. Install the packages from `scripts/requirements.txt` in the Python environment you will use. Plotly's image export packages are optional.
+Copy the whole `skills/wandb-panel-summary` directory into your agent's skills directory, such as a project's `.agents/skills/wandb-panel-summary`. The skill contains no run data, credentials, or paths tied to a particular project. Install the packages from `scripts/requirements.txt` in the Python environment you will use. Plotly's image export packages are optional.
 
 Run the included tests with:
 

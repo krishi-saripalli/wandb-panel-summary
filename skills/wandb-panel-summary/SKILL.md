@@ -3,9 +3,19 @@ name: wandb-panel-summary
 description: Create image grids from charts, images, and tables logged to Weights & Biases. Use to inspect ongoing or completed runs, with data from W&B or local exports. Select related results by their logged names.
 ---
 
-# W&B panel summary
+# Weights & Biases Panel Summary
 
 Create an image grid to review related results from a Weights & Biases (W&B) run. The Python helper draws charts from logged values and downloads original image files. It also saves each chart or image separately so you can read details that are too small in the grid. Chart styling can differ from W&B.
+
+## Invocation
+
+In agents that support skill slash commands, use `/wandb-panel-summary` followed by a run path or URL and the results to inspect. Treat the text after the command as the user's request: identify the local files or online run, select the relevant logged names, and render the panels. For example:
+
+```text
+/wandb-panel-summary Render train/loss and eval/accuracy from ./wandb/run-example/files using ./exports/history.jsonl to debug this run.
+```
+
+For agents with another invocation syntax, use the skill name or load this file as instructions.
 
 ## Set up
 

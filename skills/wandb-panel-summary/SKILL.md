@@ -19,16 +19,13 @@ For agents with another invocation syntax, use the skill name or load this file 
 
 ## Set up
 
-Set `SKILL_DIR` to the directory containing this skill. Before running the helper, check for Python 3.9 or later and the packages in `scripts/requirements.txt`. Handle this setup as part of using the skill.
+Set `SKILL_DIR` to this skill's directory and `PROJECT_DIR` to the user's project directory. Handle runtime setup as part of using the skill.
 
-Use the project's Python environment when it has the required version and packages. Otherwise, create a separate virtual environment with a compatible interpreter and install the requirements there. If a compatible Python is missing, provision it using the environment's existing Python management tooling. Use the chosen environment's interpreter for all commands below, shown as `python`:
+1. Check existing interpreters first: the active virtual or Conda environment, the project's configured interpreter, local `.venv` and `venv` directories, an existing `wandb-panel-summary-venv`, and Python on PATH. Check Python 3.9+, installed versions against `scripts/requirements.txt`, and imports using the [runtime check](references/runtime-setup.md#check-an-existing-environment).
+2. Reuse the first suitable environment. If it passes, run the helper with that interpreter immediately; skip environment creation and dependency installation entirely.
+3. Only if none passes, follow [local uv setup](references/runtime-setup.md#create-the-local-environment) to create or complete `PROJECT_DIR/wandb-panel-summary-venv` and use `uv add` for the requirements. Keep all dependency changes in this dedicated local environment; do not install globally or modify another project's dependencies.
 
-```bash
-python -m pip install -r "$SKILL_DIR/scripts/requirements.txt"
-python "$SKILL_DIR/scripts/wandb_panel_summary.py" --help
-```
-
-Skip installation when the required packages are already available. Local rendering needs Matplotlib, NumPy, and Pillow. Reading YAML also needs PyYAML, and downloading data from W&B needs `wandb`.
+Use the selected interpreter for every helper command below, shown as `python`. Run `python "$SKILL_DIR/scripts/wandb_panel_summary.py" --help` to see the options.
 
 ## Review a run
 

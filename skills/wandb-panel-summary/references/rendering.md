@@ -34,11 +34,7 @@ An ongoing run can change while the helper downloads data. Each history scan fix
 
 With `--plotly-engine auto`, the helper first asks Plotly to export the chart through Kaleido. If that fails, it tries to draw supported chart types with Matplotlib. The manifest records when Matplotlib was used, because the appearance can differ from Plotly.
 
-To enable Plotly's own image export, install its optional packages:
-
-```bash
-python -m pip install plotly kaleido
-```
+To enable Plotly's own image export, check for its optional packages and use the [local uv setup](runtime-setup.md#optional-plotly-export) if they are missing.
 
 Recent Kaleido versions also need a compatible Chrome installation. Use a browser already available in the environment, or arrange installation as appropriate for the environment. The helper does not install a browser.
 
@@ -105,7 +101,7 @@ Read the manifest after viewing the images, and include any relevant limits when
 
 ## Sharing and tests
 
-Copy the whole `skills/wandb-panel-summary` directory into your agent's skills directory, such as a project's `.agents/skills/wandb-panel-summary`. The skill contains no run data, credentials, or paths tied to a particular project. Install the packages from `scripts/requirements.txt` in the Python environment you will use. Plotly's image export packages are optional.
+Copy the whole `skills/wandb-panel-summary` directory into your agent's skills directory, such as a project's `.agents/skills/wandb-panel-summary`. The skill contains no run data, credentials, or paths tied to a particular project. Check existing environments first and follow [runtime setup](runtime-setup.md) only when dependencies are missing. Plotly's image export packages are optional.
 
 Run the included tests with:
 
